@@ -125,16 +125,13 @@ input[type="range"].budget-slider{width:100%;accent-color:#3ddc84;cursor:pointer
 .iso-hero-aura{position:absolute;left:50%;top:50%;width:38px;height:46px;transform:translate(-50%,-50%);z-index:0}
 
 /* Theme Palettes for World & Realms */
-body.theme-forest .isometric-village{background:radial-gradient(circle at 50% 18%,#8be0b8 0%,#3c9472 42%,#215c48 75%,#13382c 100%);border-color:#8fe3b0}
-body.theme-forest .iso-island{background:repeating-linear-gradient(0deg,transparent 0 42.5px,#ffffff14 42.5px 44px),repeating-linear-gradient(90deg,transparent 0 42.5px,#ffffff14 42.5px 44px),radial-gradient(circle at 48% 48%,#6ec97a 0%,#469e5d 60%,#2c7344 100%);border-color:#9fe8a9}
+body.theme-forest{background:linear-gradient(135deg,#13382c 0%,#215c48 50%,#183b34 100%)}
 body.theme-forest .world-map{background:radial-gradient(ellipse at 20% 20%,#bce6c7,#76b889 70%,#49825c);border-color:#78b88a}
 
-body.theme-moon .isometric-village{background:radial-gradient(circle at 50% 15%,#6a7fd4 0%,#2d376e 45%,#171d42 80%,#0c0f26 100%);border-color:#9eb2ff}
-body.theme-moon .iso-island{background:repeating-linear-gradient(0deg,transparent 0 42.5px,#ffffff12 42.5px 44px),repeating-linear-gradient(90deg,transparent 0 42.5px,#ffffff12 42.5px 44px),radial-gradient(circle at 48% 48%,#4b7872 0%,#325759 60%,#213942 100%);border-color:#88a8c9}
+body.theme-moon{background:linear-gradient(135deg,#0c0f26 0%,#1d2552 50%,#161c3d 100%)}
 body.theme-moon .world-map{background:radial-gradient(ellipse at 20% 20%,#7889c9,#47558f 70%,#2a335e);border-color:#889be0}
 
-body.theme-sunset .isometric-village{background:radial-gradient(circle at 50% 20%,#ffd08a 0%,#f07d67 40%,#8c375e 75%,#3d193d 100%);border-color:#ffbe85}
-body.theme-sunset .iso-island{background:repeating-linear-gradient(0deg,transparent 0 42.5px,#ffffff14 42.5px 44px),repeating-linear-gradient(90deg,transparent 0 42.5px,#ffffff14 42.5px 44px),radial-gradient(circle at 48% 48%,#c4b868 0%,#948752 60%,#695c3e 100%);border-color:#f0c786}
+body.theme-sunset{background:linear-gradient(135deg,#3d193d 0%,#8c375e 50%,#b5594c 100%)}
 body.theme-sunset .world-map{background:radial-gradient(ellipse at 20% 20%,#f7be8c,#cf7c74 70%,#87485c);border-color:#f2aa7e}
 
 /* Visual Weather Layer */
@@ -191,8 +188,174 @@ button:focus-visible{outline:3px solid #ffe89b;outline-offset:2px}
 .atmosphere-line{font-size:.68rem;color:#e9d7aa;text-align:right;padding-right:4px}
 .weather-note{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #d8c08b66;border-radius:20px;background:#1d294c99;color:#fff0cb;font-size:.62rem}
 
-.village-world{gap:9px;max-width:100%!important}
-.village-status{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:2px solid #e2c484;border-radius:12px;background:linear-gradient(135deg,#3e2f5b,#243d4d);box-shadow:0 4px 0 #161128}
+.village-world{
+  gap:9px;max-width:100%!important;
+  --realm-status-bg:linear-gradient(135deg,#3e2f5b,#243d4d);
+  --realm-status-border:#e2c484;
+  --realm-sky-bg:radial-gradient(circle at 50% 18%,#b8ecff 0%,#79c6e2 35%,#3f8f74 68%,#255c4d 100%);
+  --realm-border:#f0d290;
+  --realm-ambient:radial-gradient(circle at 50% 14%,#fff9c955 0%,transparent 48%);
+  --realm-grid:#ffffff1c;
+  --realm-land-bg:radial-gradient(circle at 48% 48%,#9be077 0%,#77bf63 58%,#599c54 100%);
+  --realm-land-border:#d6eb9c;
+  --realm-shadow:-11px 11px 0 #4d7c46,-20px 20px 0 #6e523a,-28px 28px 0 #4f3928,-38px 38px 22px #0a1f1e88;
+  --realm-cliff-front:linear-gradient(180deg,#5f8c49 0%,#7a583b 42%,#523926 100%);
+  --realm-cliff-left:linear-gradient(90deg,#442e1e 0%,#664830 58%,#4c733b 100%);
+  --realm-path-bg:repeating-linear-gradient(45deg,#dfc392 0 10px,#cbb07e 10px 20px);
+  --realm-path-border:#a5875a;
+  --realm-path-glow:none;
+  --realm-water-bg:linear-gradient(180deg,#7ee2f2,#3ba4c7);
+  --realm-water-l:#d5f9ff;
+  --realm-water-r:#267896;
+  --realm-water-w:48px;
+  --realm-water-glow:none;
+  --realm-footer-bg:linear-gradient(90deg,#18323be6,#243a47d9);
+  --realm-footer-fg:#fff0c7;
+  --realm-ring-bg:#17362aaa;
+  --realm-ring-border:#fff3a8dd;
+}
+/* Per-Realm World Appearances */
+body #village-world.region-greenvale{
+  --realm-status-bg:linear-gradient(135deg,#2d5242,#3d6949);
+  --realm-status-border:#d6eb9c;
+  --realm-sky-bg:radial-gradient(circle at 50% 18%,#b8ecff 0%,#79c6e2 35%,#3f8f74 68%,#255c4d 100%);
+  --realm-border:#f0d290;
+  --realm-ambient:radial-gradient(circle at 50% 14%,#fff9c955 0%,transparent 48%);
+  --realm-land-bg:radial-gradient(circle at 48% 48%,#9be077 0%,#77bf63 58%,#599c54 100%);
+  --realm-land-border:#d6eb9c;
+}
+body #village-world.region-woods{
+  --realm-status-bg:linear-gradient(135deg,#1d264a,#193b39);
+  --realm-status-border:#8ce8c1;
+  --realm-sky-bg:radial-gradient(circle at 50% 16%,#4056a8 0%,#1f305e 38%,#142f36 72%,#0b1721 100%);
+  --realm-border:#7dd3b0;
+  --realm-ambient:
+    radial-gradient(circle at 15% 18%,#fff8cc 0 1.5px,transparent 2px),
+    radial-gradient(circle at 32% 11%,#b8f5ff 0 1.2px,transparent 2px),
+    radial-gradient(circle at 68% 15%,#fff8cc 0 1.6px,transparent 2px),
+    radial-gradient(circle at 84% 22%,#9effda 0 1.4px,transparent 2px),
+    radial-gradient(circle at 52% 9%,#ffffff 0 1.5px,transparent 2px);
+  --realm-grid:#9cf5d518;
+  --realm-land-bg:radial-gradient(circle at 48% 48%,#3b755d 0%,#265246 58%,#16332f 100%);
+  --realm-land-border:#7be8b3;
+  --realm-shadow:-11px 11px 0 #1f4035,-20px 20px 0 #352724,-28px 28px 0 #211816,-38px 38px 24px #060f17bb;
+  --realm-cliff-front:linear-gradient(180deg,#2b5443 0%,#3d2b26 42%,#241816 100%);
+  --realm-cliff-left:linear-gradient(90deg,#1c1211 0%,#332420 58%,#224536 100%);
+  --realm-path-bg:repeating-linear-gradient(45deg,#6ca392 0 10px,#4b786c 10px 20px);
+  --realm-path-border:#9cf5d5;
+  --realm-path-glow:0 0 10px #7ef7d455;
+  --realm-water-bg:linear-gradient(180deg,#9efce8,#2e8f8b);
+  --realm-water-l:#d8fff7;
+  --realm-water-r:#1e6163;
+  --realm-water-glow:0 0 12px #7ef7d466;
+  --realm-footer-bg:linear-gradient(90deg,#102133e6,#163838e0);
+  --realm-footer-fg:#c9fff0;
+  --realm-ring-bg:#0d2b28cc;
+  --realm-ring-border:#8ff7d4ee;
+}
+body #village-world.region-coast{
+  --realm-status-bg:linear-gradient(135deg,#184c6b,#1f7d94);
+  --realm-status-border:#a8f7ff;
+  --realm-sky-bg:radial-gradient(circle at 50% 15%,#fff1b8 0%,#7be2f5 32%,#1fa2c9 68%,#0d688a 100%);
+  --realm-border:#9ef4ff;
+  --realm-ambient:
+    radial-gradient(circle at 50% 14%,#fff9c466 0%,transparent 42%),
+    repeating-linear-gradient(172deg,transparent 0 22px,#ffffff18 22px 25px,transparent 25px 48px);
+  --realm-grid:#ffffff28;
+  --realm-land-bg:radial-gradient(circle at 48% 48%,#fff0b8 0%,#f2cc7b 58%,#d4a153 100%);
+  --realm-land-border:#b8f8ff;
+  --realm-shadow:-11px 11px 0 #5cc8db,-20px 20px 0 #b88a48,-28px 28px 0 #8c6630,-38px 38px 22px #07384d88;
+  --realm-cliff-front:linear-gradient(180deg,#e0ba6c 0%,#b88a48 45%,#87612b 100%);
+  --realm-cliff-left:linear-gradient(90deg,#785524 0%,#a67b3e 58%,#d9b266 100%);
+  --realm-path-bg:repeating-linear-gradient(45deg,#faf0d7 0 10px,#e6cf9e 10px 20px);
+  --realm-path-border:#b8935c;
+  --realm-water-bg:linear-gradient(180deg,#b8fbff,#25b2d9);
+  --realm-water-l:#f0feff;
+  --realm-water-r:#127396;
+  --realm-water-w:78px;
+  --realm-water-glow:0 0 14px #9ef8ff66;
+  --realm-footer-bg:linear-gradient(90deg,#0f4c66e6,#1a788fe0);
+  --realm-footer-fg:#e6fcff;
+  --realm-ring-bg:#145269aa;
+  --realm-ring-border:#fff6c2ee;
+}
+body #village-world.region-city{
+  --realm-status-bg:linear-gradient(135deg,#47323b,#664c34);
+  --realm-status-border:#f2bf6d;
+  --realm-sky-bg:radial-gradient(circle at 50% 18%,#ffd28a 0%,#c47e54 38%,#5e3d42 74%,#2e202b 100%);
+  --realm-border:#f0b865;
+  --realm-ambient:
+    radial-gradient(circle at 22% 24%,#ffe0a326 0%,transparent 35%),
+    radial-gradient(circle at 78% 20%,#ffd48a26 0%,transparent 35%);
+  --realm-grid:#ffd99424;
+  --realm-land-bg:radial-gradient(circle at 48% 48%,#8f96a6 0%,#676d7d 58%,#454a59 100%);
+  --realm-land-border:#ebaf57;
+  --realm-shadow:-11px 11px 0 #8a6434,-20px 20px 0 #59463b,-28px 28px 0 #382b27,-38px 38px 22px #1a0f1799;
+  --realm-cliff-front:linear-gradient(180deg,#a87b3e 0%,#664b3b 45%,#3d2b24 100%);
+  --realm-cliff-left:linear-gradient(90deg,#33231d 0%,#573f32 58%,#966d36 100%);
+  --realm-path-bg:repeating-linear-gradient(45deg,#e0a44f 0 10px,#bd7f33 10px 20px);
+  --realm-path-border:#70441a;
+  --realm-water-bg:linear-gradient(180deg,#ffe08a,#d67c2c);
+  --realm-water-l:#fff3bd;
+  --realm-water-r:#8a4414;
+  --realm-water-glow:0 0 10px #ffb84d55;
+  --realm-footer-bg:linear-gradient(90deg,#36252ee6,#523c2be0);
+  --realm-footer-fg:#ffe6b5;
+  --realm-ring-bg:#38262bcc;
+  --realm-ring-border:#ffd07aee;
+}
+body #village-world.region-summit{
+  --realm-status-bg:linear-gradient(135deg,#35537d,#4d78ab);
+  --realm-status-border:#e6f7ff;
+  --realm-sky-bg:radial-gradient(circle at 50% 15%,#ffffff 0%,#bfe6ff 32%,#75b0e6 68%,#4778b5 100%);
+  --realm-border:#e6f7ff;
+  --realm-ambient:
+    radial-gradient(ellipse at 20% 22%,#ffffff55 0%,transparent 40%),
+    radial-gradient(ellipse at 82% 18%,#ffffff4d 0%,transparent 38%);
+  --realm-grid:#80b8eb33;
+  --realm-land-bg:radial-gradient(circle at 48% 48%,#ffffff 0%,#d7ecff 58%,#a9cef0 100%);
+  --realm-land-border:#ffffff;
+  --realm-shadow:-11px 11px 0 #91bce3,-20px 20px 0 #6691bd,-28px 28px 0 #476c96,-38px 38px 22px #1a355977;
+  --realm-cliff-front:linear-gradient(180deg,#b8dcfa 0%,#77a2cf 45%,#4b719e 100%);
+  --realm-cliff-left:linear-gradient(90deg,#3f618a 0%,#6891bd 58%,#a6cef2 100%);
+  --realm-path-bg:repeating-linear-gradient(45deg,#e3f2ff 0 10px,#bad9f7 10px 20px);
+  --realm-path-border:#7aa6d1;
+  --realm-water-bg:linear-gradient(180deg,#ffffff,#8fd8ff);
+  --realm-water-l:#ffffff;
+  --realm-water-r:#5fa5d6;
+  --realm-water-glow:0 0 12px #ffffff88;
+  --realm-footer-bg:linear-gradient(90deg,#2c4973e6,#446c9ee0);
+  --realm-footer-fg:#f0f9ff;
+  --realm-ring-bg:#2a4d78aa;
+  --realm-ring-border:#ffffffef;
+}
+body #village-world.region-valley{
+  --realm-status-bg:linear-gradient(135deg,#4f2036,#752c2c);
+  --realm-status-border:#ffb56b;
+  --realm-sky-bg:radial-gradient(circle at 50% 18%,#ffb26b 0%,#b53f4b 38%,#541e3b 72%,#210d24 100%);
+  --realm-border:#ffb86b;
+  --realm-ambient:
+    radial-gradient(circle at 50% 80%,#ff6b2b38 0%,transparent 55%),
+    radial-gradient(circle at 50% 16%,#ffd48533 0%,transparent 45%);
+  --realm-grid:#ff9d5c22;
+  --realm-land-bg:radial-gradient(circle at 48% 48%,#593a54 0%,#3c233a 58%,#231324 100%);
+  --realm-land-border:#ff9c54;
+  --realm-shadow:-11px 11px 0 #7a2d24,-20px 20px 0 #521d1c,-28px 28px 0 #301117,-38px 38px 24px #12040ccc;
+  --realm-cliff-front:linear-gradient(180deg,#8c3424 0%,#541c1d 45%,#2e0e14 100%);
+  --realm-cliff-left:linear-gradient(90deg,#240a10 0%,#47171a 58%,#7d2d21 100%);
+  --realm-path-bg:repeating-linear-gradient(45deg,#eb9846 0 10px,#b8592e 10px 20px);
+  --realm-path-border:#ffd07d;
+  --realm-path-glow:0 0 10px #ff7b3355;
+  --realm-water-bg:linear-gradient(180deg,#ffe680,#ff5c26);
+  --realm-water-l:#fff3b0;
+  --realm-water-r:#9e2414;
+  --realm-water-glow:0 0 16px #ff6e2baa;
+  --realm-footer-bg:linear-gradient(90deg,#381426e6,#5c2121e0);
+  --realm-footer-fg:#ffe2b5;
+  --realm-ring-bg:#381224cc;
+  --realm-ring-border:#ffbe6bee;
+}
+.village-status{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:2px solid var(--realm-status-border);border-radius:12px;background:var(--realm-status-bg);box-shadow:0 4px 0 #161128}
 .village-status b{display:block;color:#fff0c8;font-family:Georgia,serif;font-size:.98rem}.village-status small,.village-weather{display:block;color:#dfd0aa;font-size:.64rem;margin-top:2px}
 
 .isometric-village{
@@ -201,14 +364,33 @@ button:focus-visible{outline:3px solid #ffe89b;outline-offset:2px}
   height:clamp(340px,48vh,420px);
   min-height:340px;
   overflow:hidden;
-  border:3px solid #f0d290;
+  border:3px solid var(--realm-border);
   border-radius:18px;
-  background:radial-gradient(circle at 50% 18%,#b8ecff 0%,#79c6e2 35%,#3f8f74 68%,#255c4d 100%);
+  background:var(--realm-sky-bg);
   box-shadow:0 0 0 3px #231838,0 8px 0 #151026;
   perspective:920px;
 }
-.village-sky{position:absolute;inset:10px 18px auto;display:flex;justify-content:space-between;color:#fffbe0;font-size:1rem;opacity:.85;z-index:2;pointer-events:none}
-.village-waterfall{position:absolute;left:50%;bottom:0;transform:translate3d(-50%,0,0);width:48px;height:36px;background:linear-gradient(180deg,#7ee2f2,#3ba4c7);border-left:2px solid #d5f9ff;border-right:2px solid #267896;opacity:.85;z-index:1;pointer-events:none}
+.isometric-village::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:var(--realm-ambient);
+}
+.isometric-village::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .4s ease;
+}
+.realm-dusk .isometric-village::after{
+  opacity:1;
+  background:linear-gradient(180deg,#ff8c5222 0%,#4f23542e 100%);
+}
+.realm-night .isometric-village::after{
+  opacity:1;
+  background:
+    radial-gradient(circle at 18% 14%,#fff9d6cc 0 1.2px,transparent 1.8px),
+    radial-gradient(circle at 78% 12%,#fff9d6cc 0 1.2px,transparent 1.8px),
+    radial-gradient(circle at 88% 26%,#cceeffcc 0 1px,transparent 1.6px),
+    linear-gradient(180deg,#080d2444 0%,#121b3d24 100%);
+}
+.village-sky{position:absolute;inset:10px 18px auto;display:flex;justify-content:space-between;color:#fffbe0;font-size:1rem;opacity:.9;z-index:3;pointer-events:none}
+.village-waterfall{position:absolute;left:50%;bottom:0;transform:translate3d(-50%,0,0);width:var(--realm-water-w);height:36px;background:var(--realm-water-bg);border-left:2px solid var(--realm-water-l);border-right:2px solid var(--realm-water-r);box-shadow:var(--realm-water-glow);opacity:.9;z-index:1;pointer-events:none}
 
 .iso-stage{
   position:absolute;
@@ -231,21 +413,17 @@ button:focus-visible{outline:3px solid #ffe89b;outline-offset:2px}
   border-radius:22px;
   transform-style:preserve-3d;
   background:
-    repeating-linear-gradient(0deg,transparent 0 42px,#ffffff1c 42px 44px),
-    repeating-linear-gradient(90deg,transparent 0 42px,#ffffff1c 42px 44px),
-    radial-gradient(circle at 48% 48%,#9be077 0%,#77bf63 58%,#599c54 100%);
-  border:4px solid #d6eb9c;
-  box-shadow:
-    -11px 11px 0 #4d7c46,
-    -20px 20px 0 #6e523a,
-    -28px 28px 0 #4f3928,
-    -38px 38px 22px #0a1f1e88;
+    repeating-linear-gradient(0deg,transparent 0 42px,var(--realm-grid) 42px 44px),
+    repeating-linear-gradient(90deg,transparent 0 42px,var(--realm-grid) 42px 44px),
+    var(--realm-land-bg);
+  border:4px solid var(--realm-land-border);
+  box-shadow:var(--realm-shadow);
 }
 .iso-island:before{
   content:"";
   position:absolute;
   left:-4px;right:-4px;bottom:-24px;height:24px;
-  background:linear-gradient(180deg,#5f8c49 0%,#7a583b 42%,#523926 100%);
+  background:var(--realm-cliff-front);
   transform-origin:top;
   transform:rotateX(-90deg);
   border-radius:0 0 18px 18px;
@@ -254,7 +432,7 @@ button:focus-visible{outline:3px solid #ffe89b;outline-offset:2px}
   content:"";
   position:absolute;
   top:-4px;bottom:-4px;left:-24px;width:24px;
-  background:linear-gradient(90deg,#442e1e 0%,#664830 58%,#4c733b 100%);
+  background:var(--realm-cliff-left);
   transform-origin:right;
   transform:rotateY(90deg);
   border-radius:18px 0 0 18px;
@@ -262,8 +440,9 @@ button:focus-visible{outline:3px solid #ffe89b;outline-offset:2px}
 
 .iso-path{
   position:absolute;
-  background:repeating-linear-gradient(45deg,#dfc392 0 10px,#cbb07e 10px 20px);
-  border:2px solid #a5875a;
+  background:var(--realm-path-bg);
+  border:2px solid var(--realm-path-border);
+  box-shadow:var(--realm-path-glow);
   border-radius:8px;
   transform:translateZ(1px);
   pointer-events:none;
@@ -408,8 +587,8 @@ button:focus-visible{outline:3px solid #ffe89b;outline-offset:2px}
   width:28px;
   height:12px;
   border-radius:50%;
-  background:#17362aaa;
-  border:1.5px solid #fff3a8dd;
+  background:var(--realm-ring-bg,#17362aaa);
+  border:1.5px solid var(--realm-ring-border,#fff3a8dd);
 }
 .iso-hero-body{
   position:relative;
@@ -444,7 +623,7 @@ button:focus-visible{outline:3px solid #ffe89b;outline-offset:2px}
 }
 @keyframes dustFade{0%{opacity:.9;transform:translate3d(-50%,-50%,4px) scale(1)}100%{opacity:0;transform:translate3d(-50%,-50%,10px) scale(.2)}}
 
-.village-scene-footer{position:absolute;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:space-between;padding:6px 11px;background:linear-gradient(90deg,#18323be6,#243a47d9);color:#fff0c7;font-size:.55rem;letter-spacing:1px}
+.village-scene-footer{position:absolute;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:space-between;padding:6px 11px;background:var(--realm-footer-bg,linear-gradient(90deg,#18323be6,#243a47d9));color:var(--realm-footer-fg,#fff0c7);font-size:.55rem;letter-spacing:1px}
 .village-panel{padding:11px 13px;background:linear-gradient(160deg,#fff0c8,#e3c28e);border:2px solid #bd9666;border-radius:13px;color:#4c3546;box-shadow:0 5px 0 #20172f,inset 0 0 0 3px #f8dfae;min-height:120px}.village-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px dashed #b38a62;padding-bottom:9px;margin-bottom:9px}.village-panel-head small{font-size:.55rem;letter-spacing:1.4px;color:#94704e}.village-panel-head h3{font-family:Georgia,serif;font-size:1.05rem;color:#4c3344;margin:3px 0}.panel-crest{font-size:1.8rem;color:#b17b49}.panel-close{background:#71566a!important;color:#fff2d0!important;border:1px solid #a98a70!important;border-radius:7px!important;padding:6px 9px!important}.village-copy{font-size:.72rem;line-height:1.4;color:#715653;margin:4px 0 8px}.village-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}.village-shortcuts button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:linear-gradient(#f8e7bd,#e3c18e)!important;border:1px solid #bd9666!important;border-radius:9px!important;padding:10px!important;color:#4b3544!important;box-shadow:0 3px 0 #b18a62!important}.village-shortcuts b{font-size:.7rem}.village-shortcuts small{font-size:.58rem;color:#896d55}.town-reward{display:flex;align-items:center;gap:12px;padding:12px;background:#f4dfb3;border:1px solid #c9a16e;border-radius:10px;margin:10px 0}.town-reward>span{font-size:2.2rem}.town-reward b,.town-reward small,.town-reward strong{display:block}.town-reward small{font-size:.6rem;color:#886b51;margin:3px 0}.town-reward strong{font-size:.85rem;color:#47704d}.panel-main-action{width:100%;margin:7px 0}.library-entries{display:flex;flex-direction:column;gap:7px;margin-top:10px}.library-entry{padding:9px;background:#f7e7c4;border:1px solid #c8a477;border-radius:8px}.library-entry>div{display:flex;justify-content:space-between;gap:8px}.library-entry b{font-family:Georgia,serif;font-size:.78rem}.library-entry small{font-size:.58rem;color:#987a5d}.library-entry p{font-size:.7rem;line-height:1.45;color:#644e50;white-space:pre-wrap;margin:6px 0}.library-entry button{font-size:.58rem!important;padding:4px 7px!important;background:#795e66!important;color:#fff1d1!important;border-radius:5px!important}.empty-library{text-align:center;padding:18px 8px;color:#896d55;display:flex;flex-direction:column;gap:5px}.empty-library>b{font-family:Georgia,serif;color:#634653}.empty-library>small{font-size:.65rem}.barracks-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.barracks-stats span{padding:9px 4px;text-align:center;background:#f5e3bd;border:1px solid #c8a477;border-radius:8px}.barracks-stats b,.barracks-stats small{display:block}.barracks-stats b{font-size:1.1rem;color:#4e7556}.barracks-stats small{font-size:.56rem;color:#8b6d54}.treasury-balance{display:flex;flex-direction:column;gap:4px;padding:14px;background:linear-gradient(135deg,#e0e8c9,#c2d3aa);border:1px solid #9caf80;border-radius:10px;color:#38573d}.treasury-balance small{font-size:.56rem;letter-spacing:1px}.treasury-balance strong{font-size:1.5rem}.treasury-balance span{font-size:.65rem}.market-wallet{text-align:right;font-weight:900;color:#8c6139;margin:6px 0}.village-bottom-note{text-align:center;color:#e8d09b;font-size:.57rem;letter-spacing:.6px;padding:4px}
 
 .village-panel .win,.village-panel .r,.village-panel .journalentry,.village-panel .coach-alert,.village-panel .trophies>div{background:#f7e7c2;color:#4c3546;border-color:#b58c62;box-shadow:0 3px 0 #b89167}
@@ -827,6 +1006,14 @@ const REGIONS=[
 {id:'summit',name:'Cloudtop Summit',icon:'☁️',level:12,theme:'The Heights of Tomorrow',desc:'A quiet summit for long-range goals and resilience.',npc:'Astra the Stargazer',npcIcon:'🧙',dragon:'Stormcrown',dragonIcon:'🐉',locations:[['camp','🏕️','Cloud Camp','Check your emergency savings goal.'],['observatory','🔭','Sky Observatory','Review your financial progress.'],['peak','⛰️','Dreamer’s Peak','Set a realistic next milestone.']]},
 {id:'valley',name:'Dragonlight Valley',icon:'🐉',level:16,theme:'The Last Lantern',desc:'The final frontier celebrates steady progress, not perfection.',npc:'The Realmkeeper',npcIcon:'🧝',dragon:'The Debt Dragon',dragonIcon:'🐲',locations:[['gate','🚪','Ancient Gate','Review your whole budget.'],['library','📖','Hall of Wisdom','Reflect on lessons learned.'],['sanctum','💎','Dragonlight Sanctum','Celebrate a completed savings goal.']]}
 ];
+const REALM_SCENES={
+  greenvale:{sky:['☁️','🦋','☁️'],props:[['🌲','4%','4%'],['🌳','96%','4%'],['🌼','96%','96%'],['🌳','4%','96%'],['🌿','2.5%','24%'],['🌾','97.5%','76%']]},
+  woods:{sky:['🌠','✨','🌙'],props:[['🌲','4%','4%'],['🍄','96%','4%'],['🌲','96%','96%'],['🍄','4%','96%'],['✨','2.5%','24%'],['🦉','97.5%','76%']]},
+  coast:{sky:['☀️','🕊️','🌊'],props:[['🌴','4%','4%'],['🌴','96%','4%'],['🐚','96%','96%'],['🦀','4%','96%'],['🪸','2.5%','24%'],['⛵','97.5%','76%']]},
+  city:{sky:['⚙️','🕰️','💨'],props:[['⚙️','4%','4%'],['🏮','96%','4%'],['🕰️','96%','96%'],['⚙️','4%','96%'],['🔧','2.5%','24%'],['🚂','97.5%','76%']]},
+  summit:{sky:['☁️','❄️','☁️'],props:[['⛰️','4%','4%'],['❄️','96%','4%'],['☁️','96%','96%'],['🌲','4%','96%'],['🔭','2.5%','24%'],['✨','97.5%','76%']]},
+  valley:{sky:['🏮','🐉','🔥'],props:[['🏮','4%','4%'],['🔥','96%','4%'],['💎','96%','96%'],['🏮','4%','96%'],['🌋','2.5%','24%'],['✨','97.5%','76%']]}
+};
 function ensureWorldProgress(){const base={unlocked:['greenvale'],discovered:[],visited:[],region:'greenvale',stories:[],dragonWins:[],dailyClaims:{},npcBond:{},dragonBattles:{},weatherSeen:{}};D.explore=Object.assign(base,D.explore||{});for(const k of ['unlocked','discovered','visited','stories','dragonWins'])if(!Array.isArray(D.explore[k]))D.explore[k]=[];D.explore.dailyClaims=D.explore.dailyClaims||{};D.explore.npcBond=D.explore.npcBond||{};D.explore.dragonBattles=D.explore.dragonBattles||{};D.explore.weatherSeen=D.explore.weatherSeen||{};const lv=lvl();REGIONS.forEach(r=>{if(lv>=r.level&&!D.explore.unlocked.includes(r.id))D.explore.unlocked.push(r.id)});if(!REGIONS.some(r=>r.id===D.explore.region&&D.explore.unlocked.includes(r.id)))D.explore.region=D.explore.unlocked[0]||'greenvale'}
 function atmosphere(){const h=new Date().getHours();return h>=6&&h<17?'day':h>=17&&h<20?'dusk':'night'}
 function realmWeather(regionId){const d=ds(),seed=[...String(d+regionId)].reduce((a,c)=>((a*31)+c.charCodeAt(0))>>>0,7),r=REGIONS.find(x=>x.id===regionId)||REGIONS[0],sets={greenvale:['clear','petals','rain'],woods:['fog','petals','rain'],coast:['clear','rain','wind'],city:['clear','fog','rain'],summit:['snow','fog','clear'],valley:['embers','fog','wind']};return (sets[r.id]||['clear'])[seed%(sets[r.id]||['clear']).length]}
@@ -1359,8 +1546,11 @@ function updateVillageView(){
     }
   });
 
+  const activeRegion=REGIONS.find(r=>r.id===D.explore.region)||REGIONS[0];
+  const worldEl=$('#village-world');
+  if(worldEl)worldEl.className=`world-page village-world realm-${atmosphere()} region-${activeRegion.id}`;
   const wEl=$('#realm-wallet');if(wEl)wEl.textContent='🪙 '+(D.wallet||0);
-  const subEl=$('#village-sub');if(subEl)subEl.textContent=`Level ${lvl()} · ${D.explore.unlocked.length}/6 realms unlocked`;
+  const subEl=$('#village-sub');if(subEl)subEl.textContent=`Level ${lvl()} · ${activeRegion.icon} ${activeRegion.name} · ${D.explore.unlocked.length}/6 realms`;
   const hImg=$('#iso-hero img');if(hImg)hImg.src=SU[D.hero]||SU[0];
   const hPet=$('#iso-hero span.iso-pet');if(hPet)hPet.textContent=petStage().icon;
 
@@ -1420,16 +1610,18 @@ function render(forceFull=false){
   const selected=D.villagePanel||'status';
   const today=ds(),claimed=D.villageClaims[today];
   const unlocked=D.explore.unlocked.length;
-  const props=[['🌲','6%','6%'],['🌳','94%','6%'],['🌲','94%','94%'],['🌳','6%','94%']];
+  const activeRegion=REGIONS.find(r=>r.id===D.explore.region)||REGIONS[0];
+  const realmScene=REALM_SCENES[activeRegion.id]||REALM_SCENES.greenvale;
+  const props=realmScene.props;
   const activeBuildings=getActiveBuildings().filter(b=>b.placed);
   const dockedBuildings=(D.buildings||[]).filter(b=>!b.placed);
 
   if(!inlineTxCat&&D.cats.length)inlineTxCat=D.cats[0].id;
 
-  const h=`<section id="village-world" class="world-page village-world realm-${atmosphere()}">
+  const h=`<section id="village-world" class="world-page village-world realm-${atmosphere()} region-${activeRegion.id}">
     <div class="world-topline"><span>✦ BUDGETQUEST 2.0 · 3D VILLAGE ✦</span><span id="realm-wallet" class="realm-wallet">🪙 ${D.wallet||0}</span></div>
     <div class="village-status">
-      <div><b>${esc(D.name)}’s Haven</b><small id="village-sub">Level ${lvl()} · ${unlocked}/6 realms unlocked</small></div>
+      <div><b>${esc(D.name)}’s Haven</b><small id="village-sub">Level ${lvl()} · ${activeRegion.icon} ${esc(activeRegion.name)} · ${unlocked}/6 realms</small></div>
       <div class="row">
         ${sandboxActive
           ? `<button class="sandbox-pill" data-a="exitsandbox">Exit Sandbox</button>`
@@ -1465,8 +1657,8 @@ function render(forceFull=false){
       </div>
     </div>`:''}
 
-    <section class="isometric-village" aria-label="3D isometric village">
-      <div class="village-sky"><span>☁️</span><span>✦</span><span>☁️</span></div>
+    <section class="isometric-village" aria-label="3D isometric village in ${esc(activeRegion.name)}">
+      <div class="village-sky">${realmScene.sky.map(em=>`<span>${em}</span>`).join('')}</div>
       <div class="village-waterfall"></div>
       ${buildWeatherLayerHTML(D.explore.region)}
       <div class="iso-stage">
@@ -1482,7 +1674,7 @@ function render(forceFull=false){
           <div id="iso-hero" class="iso-hero ${heroFlip?'flip':''}" style="left:${heroPos.x}%;top:${heroPos.y}%" aria-label="Your hero"><span class="iso-hero-ring"></span><span class="iso-hero-aura"></span><div class="iso-hero-body"><img src="${SU[D.hero]||SU[0]}" alt=""><span class="iso-pet">${petStage().icon}</span></div></div>
         </div>
       </div>
-      <div class="village-scene-footer"><span>🏰 ${sandboxActive?'SANDBOX ISLAND · 8×8 GRID':'GREENVALE HAVEN · 8×8 GRID'}</span><span>${editVillageMode?'Drag & drop to build':'Tap a building to walk there'}</span></div>
+      <div class="village-scene-footer"><span>${activeRegion.icon} ${sandboxActive?'SANDBOX · ':''}${esc(activeRegion.name.toUpperCase())} · 8×8 GRID</span><span>${editVillageMode?'Drag & drop to build':'Tap a building to walk there'}</span></div>
     </section>
     <section id="village-panel" class="village-panel">${buildPanelHTML()}</section>
     <div class="village-bottom-note">✦ Tap any 3D building to walk your hero over and open its tools. ✦</div>
