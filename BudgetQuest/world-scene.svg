@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#263c75"/><stop offset=".52" stop-color="#a45d79"/><stop offset="1" stop-color="#f4b477"/></linearGradient>
+ <linearGradient id="mount" x2="0" y2="1"><stop stop-color="#596da0"/><stop offset="1" stop-color="#273d59"/></linearGradient>
+ <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#5e9b75"/><stop offset="1" stop-color="#214c48"/></linearGradient>
+ <linearGradient id="river" x2="0" y2="1"><stop stop-color="#7ed4d2"/><stop offset="1" stop-color="#397c9c"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1250" cy="190" r="88" fill="#ffe8ad" opacity=".78" filter="url(#glow)"/><circle cx="1250" cy="190" r="60" fill="#fff0c5"/>
+<g fill="#fff4d8" opacity=".8"><path d="M140 170q35-45 70 0 45-45 85 5-5 22-32 22H145q-28-3-5-27"/><path d="M720 105q30-36 60 0 36-32 70 6-5 18-25 18H720q-20-2 0-24"/></g>
+<path d="M0 520 180 280 310 430 500 190 700 480 880 260 1090 470 1260 245 1600 520Z" fill="url(#mount)"/>
+<path d="m500 190 70 90-68-24-42 43-26-34Z M1260 245l78 98-66-24-46 36-27-42Z" fill="#d7d8dc" opacity=".8"/>
+<path d="M0 570q250-130 480-40t450-5q260-90 670 25v350H0Z" fill="url(#grass)"/>
+<path d="M720 900q80-170 230-250t230-170q80-90 220-100-95 90-130 190t-155 160q-110 65-140 170Z" fill="url(#river)" opacity=".9"/>
+<g opacity=".95">
+ <g transform="translate(170 480)"><path d="M0 75 90 0l90 75Z" fill="#573d56"/><rect x="20" y="74" width="140" height="95" fill="#e8b879"/><path d="M65 169v-65h50v65" fill="#62455a"/><rect x="38" y="95" width="26" height="30" fill="#86c9d1"/><rect x="120" y="95" width="26" height="30" fill="#86c9d1"/></g>
+ <g transform="translate(390 510) scale(.8)"><path d="M0 75 90 0l90 75Z" fill="#8c5363"/><rect x="20" y="74" width="140" height="95" fill="#d7a16f"/><path d="M65 169v-65h50v65" fill="#62455a"/><rect x="38" y="95" width="26" height="30" fill="#86c9d1"/><rect x="120" y="95" width="26" height="30" fill="#86c9d1"/></g>
+ <g transform="translate(1110 440) scale(1.15)"><path d="M0 75 90 0l90 75Z" fill="#563e67"/><rect x="20" y="74" width="140" height="95" fill="#e6bb7d"/><path d="M65 169v-65h50v65" fill="#684d60"/><rect x="38" y="95" width="26" height="30" fill="#9bd8d7"/><rect x="120" y="95" width="26" height="30" fill="#9bd8d7"/></g>
+</g>
+<g fill="#173c3d"><path d="M50 690q-20-160 70-210 90 50 70 210Z"/><path d="M20 690q-8-120 100-170 110 50 100 170Z"/><path d="M1350 700q-20-190 90-245 110 55 90 245Z"/><path d="M1300 700q-5-130 120-180 120 50 110 180Z"/></g>
+<g fill="#f8d67c" opacity=".9"><circle cx="260" cy="700" r="5"/><circle cx="320" cy="755" r="4"/><circle cx="950" cy="680" r="5"/><circle cx="1030" cy="740" r="4"/><circle cx="1450" cy="610" r="5"/></g>
+<rect width="1600" height="900" filter="url(#grain)" opacity=".3"/>
+</svg>
